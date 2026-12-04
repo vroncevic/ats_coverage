@@ -29,7 +29,7 @@ path.insert(0, abspath('../../'))
 project: str = 'ats_coverage'
 project_copyright: str = '2027, Vladimir Roncevic <elektron.ronca@gmail.com>'
 author: str = 'Vladimir Roncevic <elektron.ronca@gmail.com>'
-version: str = '5.0.1'
+version: str = '5.0.2'
 release: str = 'https://github.com/vroncevic/ats_coverage/releases'
 extensions: list[str] = ['sphinx.ext.autodoc', 'sphinx.ext.viewcode']
 templates_path: list[str] = ['_templates']
