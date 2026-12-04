@@ -1,7 +1,7 @@
 #!/bin/bash
 #
 # @brief   ats_coverage
-# @version 5.0.1
+# @version 5.0.2
 # @date    Fri Aug 14 18:07:30 2027
 # @company None, free software to use 2027
 # @author  Vladimir Roncevic <elektron.ronca@gmail.com>
