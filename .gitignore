@@ -2,10 +2,12 @@ __pycache__/
 *.py[cod]
 *$py.class
 
-# Coverage databases and reports
-.coverage
-.coverage.*
-*.json
-*.xml
+# Reports
 *.report
+*.xml
+*report*.json
+*coverage*.json
+/*.json
+.coverage
 htmlcov/
+.coverage.ats_coverage

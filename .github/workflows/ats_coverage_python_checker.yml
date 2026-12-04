@@ -2,17 +2,15 @@ name: ats_coverage_python_checker
 
 on:
   push:
-    branches: [ main ]
+    branches: [ master, main ]
     paths:
+      - 'ats_coverage/**/*.py'
       - 'ats_coverage.py'
-      - 'ats_updater.py'
-      - 'setup.py'
   pull_request:
-    branches: [ main ]
+    branches: [ master, main ]
     paths:
+      - 'ats_coverage/**/*.py'
       - 'ats_coverage.py'
-      - 'ats_updater.py'
-      - 'setup.py'
 
 permissions:
   contents: read
@@ -27,4 +25,4 @@ jobs:
 
       - name: Check module length and line limits
         run: |
-          python3 gates/gates/limits_checker.py .
+          python3 gates/gates/limits_checker.py ats_coverage

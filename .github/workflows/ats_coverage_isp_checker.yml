@@ -5,17 +5,15 @@ permissions:
 
 on:
   push:
-    branches: [ main ]
+    branches: [ master, main ]
     paths:
+      - 'ats_coverage/**/*.py'
       - 'ats_coverage.py'
-      - 'ats_updater.py'
-      - 'setup.py'
   pull_request:
-    branches: [ main ]
+    branches: [ master, main ]
     paths:
+      - 'ats_coverage/**/*.py'
       - 'ats_coverage.py'
-      - 'ats_updater.py'
-      - 'setup.py'
 
 jobs:
   isp_gate:
@@ -28,4 +26,4 @@ jobs:
 
       - name: Check Interface Segregation Principle violations
         run: |
-          python3 gates/gates/isp_checker.py .
+          python3 gates/gates/isp_checker.py ats_coverage
