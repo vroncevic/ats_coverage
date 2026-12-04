@@ -1,4 +1,4 @@
-# Copyright 2024 - 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+# Copyright 2024 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -32,16 +32,13 @@ RUN DEBIAN_FRONTEND=noninteractive \
 
 RUN wget https://bootstrap.pypa.io/get-pip.py
 RUN python3 get-pip.py
-RUN python3 -m pip install --upgrade setuptools
-RUN python3 -m pip install --upgrade pip
-RUN python3 -m pip install --upgrade build
+RUN python3 -m pip install --upgrade pip setuptools packaging build
 RUN rm -f get-pip.py
 COPY requirements.txt /
 RUN pip3 install -r requirements.txt
 RUN rm -f requirements.txt
-COPY ats_coverage.py /
-COPY ats_updater.py /
-COPY setup.py /
+RUN mkdir /ats_coverage/
+COPY ats_coverage /ats_coverage/
 COPY README.md /
 COPY LICENSE /
 COPY MANIFEST.in /
@@ -50,9 +47,7 @@ RUN mkdir /tests/
 COPY tests /tests/
 RUN python3 -m build --no-isolation --wheel
 RUN pip3 install ./dist/ats_coverage-*-py3-none-any.whl
-RUN rm -f /ats_coverage.py
-RUN rm -f /ats_updater.py
-RUN rm -f setup.py
+RUN rm -rf /ats_coverage*
 RUN rm -f README.md
 RUN rm -f LICENSE
 RUN rm -f MANIFEST.in

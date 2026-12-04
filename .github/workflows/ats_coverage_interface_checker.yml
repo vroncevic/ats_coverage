@@ -5,17 +5,15 @@ permissions:
 
 on:
   push:
-    branches: [ main ]
+    branches: [ master, main ]
     paths:
+      - 'ats_coverage/**/*.py'
       - 'ats_coverage.py'
-      - 'ats_updater.py'
-      - 'setup.py'
   pull_request:
-    branches: [ main ]
+    branches: [ master, main ]
     paths:
+      - 'ats_coverage/**/*.py'
       - 'ats_coverage.py'
-      - 'ats_updater.py'
-      - 'setup.py'
 
 jobs:
   interface_gate:
@@ -28,4 +26,4 @@ jobs:
 
       - name: Verify that each concrete class implements a valid interface
         run: |
-          python3 gates/gates/interfaces_checker.py .
+          python3 gates/gates/interfaces_checker.py ats_coverage

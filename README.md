@@ -10,7 +10,7 @@ The README is used to introduce the modules and provide instructions on
 how to install the modules, any machine dependencies it may have and any
 other information that should be provided before the modules are installed.
 
-[![ats_coverage python checker](https://github.com/vroncevic/ats_coverage/actions/workflows/ats_coverage_python_checker.yml/badge.svg)](https://github.com/vroncevic/ats_coverage/actions/workflows/ats_coverage_python_checker.yml) [![ats_coverage package checker](https://github.com/vroncevic/ats_coverage/actions/workflows/ats_coverage_package_checker.yml/badge.svg)](https://github.com/vroncevic/ats_coverage/actions/workflows/ats_coverage_package.yml) [![GitHub issues open](https://img.shields.io/github/issues/vroncevic/ats_coverage.svg)](https://github.com/vroncevic/ats_coverage/issues) [![GitHub contributors](https://img.shields.io/github/contributors/vroncevic/ats_coverage.svg)](https://github.com/vroncevic/ats_coverage/graphs/contributors)
+[![ats_coverage python checker](https://github.com/vroncevic/ats_coverage/actions/workflows/ats_coverage_python_checker.yml/badge.svg)](https://github.com/vroncevic/ats_coverage/actions/workflows/ats_coverage_python_checker.yml) [![ats_coverage package checker](https://github.com/vroncevic/ats_coverage/actions/workflows/ats_coverage_package_checker.yml/badge.svg)](https://github.com/vroncevic/ats_coverage/actions/workflows/ats_coverage_package.yml) [![ats_coverage interface checker](https://github.com/vroncevic/ats_coverage/actions/workflows/ats_coverage_interface_checker.yml/badge.svg)](https://github.com/vroncevic/ats_coverage/actions/workflows/ats_coverage_interface_checker.yml) [![ats_coverage isp checker](https://github.com/vroncevic/ats_coverage/actions/workflows/ats_coverage_isp_checker.yml/badge.svg)](https://github.com/vroncevic/ats_coverage/actions/workflows/ats_coverage_isp_checker.yml) [![ats_coverage srp checker](https://github.com/vroncevic/ats_coverage/actions/workflows/ats_coverage_srp_checker.yml/badge.svg)](https://github.com/vroncevic/ats_coverage/actions/workflows/ats_coverage_srp_checker.yml) [![GitHub issues open](https://img.shields.io/github/issues/vroncevic/ats_coverage.svg)](https://github.com/vroncevic/ats_coverage/issues) [![GitHub contributors](https://img.shields.io/github/contributors/vroncevic/ats_coverage.svg)](https://github.com/vroncevic/ats_coverage/graphs/contributors)
 
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
@@ -19,7 +19,6 @@ other information that should be provided before the modules are installed.
 - [🚀 Installation](#-installation)
     - [Install using pip](#install-using-pip)
     - [Install using build](#install-using-build)
-    - [Install using py setup](#install-using-py-setup)
     - [Install using docker](#install-using-docker)
 - [📦 Dependencies](#-dependencies)
 - [📁 Tool structure](#-tool-structure)
@@ -40,7 +39,6 @@ Used next development environment
 Currently there are three ways to install package
 * Install process based on using pip mechanism
 * Install process based on build mechanism
-* Install process based on setup.py mechanism
 * Install process based on docker mechanism
 
 ##### Install using pip
@@ -65,31 +63,14 @@ tar xvzf ats_coverage-x.y.z.tar.gz
 cd ats_coverage-x.y.z/
 # python3
 wget https://bootstrap.pypa.io/get-pip.py
-python3 get-pip.py 
-python3 -m pip install --upgrade setuptools
-python3 -m pip install --upgrade pip
-python3 -m pip install --upgrade build
+python3 get-pip.py
+python3 -m pip install --upgrade pip setuptools packaging build
 pip3 install -r requirements.txt
 python3 -m build --no-isolation --wheel
 pip3 install ./dist/ats_coverage-*-py3-none-any.whl
 rm -f get-pip.py
 chmod 755 /usr/local/lib/python3.10/dist-packages/usr/local/bin/ats_coverage_run.py
 ln -s /usr/local/lib/python3.10/dist-packages/usr/local/bin/ats_coverage_run.py /usr/local/bin/ats_coverage_run.py
-```
-
-##### Install using py setup
-
-Navigate to **[release page](https://github.com/vroncevic/ats_coverage/releases)** download and extract release archive.
-
-To install **ats_coverage** locate and run setup.py with arguments
-
-```bash
-tar xvzf ats_coverage-x.y.z.tar.gz
-cd ats_coverage-x.y.z
-# python3
-pip3 install -r requirements.txt
-python3 setup.py install_lib
-python3 setup.py install_egg_info
 ```
 
 ##### Install using docker
@@ -100,7 +81,6 @@ You can use Dockerfile to create image/container.
 **ats_coverage** requires next modules and libraries
 
 * [coverage - Code coverage measurement for Python.](https://pypi.org/project/coverage/)
-* [pathlib - Object-oriented filesystem paths](https://pypi.org/project/pathlib/)
 
 ### 📁 Tool structure
 **ats_coverage** is based on OOP.
@@ -111,9 +91,49 @@ Tool structure
 <summary>Structure</summary>
 
 ```bash
-    ats_coverage.py
+    ats_coverage/
+         ├── core/
+         │   ├── __init__.py
+         │   ├── model/
+         │   │   ├── coverage_entry.py
+         │   │   ├── coverage_report.py
+         │   │   ├── doc_markers.py
+         │   │   ├── exit_code.py
+         │   │   ├── __init__.py
+         │   │   ├── report_keys.py
+         │   │   └── tree_snapshot.py
+         │   └── service/
+         │       ├── icoverage_doc_updater.py
+         │       ├── icoverage_orchestrator.py
+         │       ├── icoverage_runner.py
+         │       ├── imodule_path_resolver.py
+         │       ├── __init__.py
+         │       ├── ipath_validator.py
+         │       ├── ireport_loader.py
+         │       ├── istructure_doc_updater.py
+         │       ├── itest_runner.py
+         │       ├── itree_builder.py
+         │       ├── orchestrator.py
+         │       └── orchestrator_dependencies.py
+         ├── entrypoint.py
+         ├── factory.py
+         ├── infrastructure/
+         │   ├── coverage_runner.py
+         │   ├── csv_coverage_updater.py
+         │   ├── __init__.py
+         │   ├── json_report_loader.py
+         │   ├── markdown_structure_updater.py
+         │   ├── module_path_resolver.py
+         │   ├── path_validator.py
+         │   ├── readme_coverage_updater.py
+         │   ├── rst_structure_updater.py
+         │   ├── test_runner.py
+         │   └── tree_builder.py
+         ├── __init__.py
+         ├── provides.py
+         └── py.typed
 
-     0 directories, 1 files
+     5 directories, 36 files
 ```
 </details>
 
@@ -123,13 +143,47 @@ Tool structure
 
 | Name | Stmts | Miss | Cover |
 |------|-------|------|-------|
-| `` | 64 | 0 | 100%|
-| **Total** | 64 | 0 | 100% |
+| `ats_coverage/__init__.py` | 9 | 0 | 100%|
+| `ats_coverage/core/__init__.py` | 9 | 0 | 100%|
+| `ats_coverage/core/model/__init__.py` | 9 | 0 | 100%|
+| `ats_coverage/core/model/coverage_entry.py` | 16 | 0 | 100%|
+| `ats_coverage/core/model/coverage_report.py` | 15 | 0 | 100%|
+| `ats_coverage/core/model/doc_markers.py` | 20 | 0 | 100%|
+| `ats_coverage/core/model/exit_code.py` | 14 | 0 | 100%|
+| `ats_coverage/core/model/report_keys.py` | 17 | 0 | 100%|
+| `ats_coverage/core/model/tree_snapshot.py` | 15 | 0 | 100%|
+| `ats_coverage/core/service/__init__.py` | 9 | 0 | 100%|
+| `ats_coverage/core/service/icoverage_doc_updater.py` | 15 | 0 | 100%|
+| `ats_coverage/core/service/icoverage_orchestrator.py` | 15 | 0 | 100%|
+| `ats_coverage/core/service/icoverage_runner.py` | 14 | 0 | 100%|
+| `ats_coverage/core/service/imodule_path_resolver.py` | 15 | 0 | 100%|
+| `ats_coverage/core/service/ipath_validator.py` | 14 | 0 | 100%|
+| `ats_coverage/core/service/ireport_loader.py` | 17 | 0 | 100%|
+| `ats_coverage/core/service/istructure_doc_updater.py` | 15 | 0 | 100%|
+| `ats_coverage/core/service/itest_runner.py` | 15 | 0 | 100%|
+| `ats_coverage/core/service/itree_builder.py` | 16 | 0 | 100%|
+| `ats_coverage/core/service/orchestrator.py` | 39 | 0 | 100%|
+| `ats_coverage/core/service/orchestrator_dependencies.py` | 24 | 0 | 100%|
+| `ats_coverage/entrypoint.py` | 24 | 0 | 100%|
+| `ats_coverage/factory.py` | 33 | 0 | 100%|
+| `ats_coverage/infrastructure/__init__.py` | 9 | 0 | 100%|
+| `ats_coverage/infrastructure/coverage_runner.py` | 43 | 0 | 100%|
+| `ats_coverage/infrastructure/csv_coverage_updater.py` | 37 | 0 | 100%|
+| `ats_coverage/infrastructure/json_report_loader.py` | 62 | 0 | 100%|
+| `ats_coverage/infrastructure/markdown_structure_updater.py` | 61 | 0 | 100%|
+| `ats_coverage/infrastructure/module_path_resolver.py` | 32 | 0 | 100%|
+| `ats_coverage/infrastructure/path_validator.py` | 33 | 0 | 100%|
+| `ats_coverage/infrastructure/readme_coverage_updater.py` | 65 | 0 | 100%|
+| `ats_coverage/infrastructure/rst_structure_updater.py` | 54 | 0 | 100%|
+| `ats_coverage/infrastructure/test_runner.py` | 27 | 0 | 100%|
+| `ats_coverage/infrastructure/tree_builder.py` | 49 | 0 | 100%|
+| `ats_coverage/provides.py` | 14 | 0 | 100%|
+| **Total** | 875 | 0 | 100% |
 
 </details>
 
 ### 📚 Docs
-[![Documentation Status](https://readthedocs.org/projects/ats_coverage/badge/?version=latest)](https://ats-coverage.readthedocs.io/en/latest/?badge=latest)
+[![Documentation Status](https://readthedocs.org/projects/ats-coverage/badge/?version=latest)](https://ats-coverage.readthedocs.io/en/latest/?badge=latest)
 
 More documentation and info at
 
@@ -142,7 +196,7 @@ More documentation and info at
 ### 📄 Copyright and licence
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0) [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 
-Copyright (C) 2024 - 2026 by [vroncevic.github.io/ats_coverage](https://vroncevic.github.io/ats_coverage)
+Copyright (C) 2024 - 2027 by [vroncevic.github.io/ats_coverage](https://vroncevic.github.io/ats_coverage)
 
 **ats_coverage** is free software; you can redistribute it and/or modify
 it under the same terms as Python itself, either Python version 3.x or,

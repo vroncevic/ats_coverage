@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>ats_coverage.infrastructure.markdown_structure_updater module &#8212; ats_coverage https://github.com/vroncevic/ats_coverage/releases documentation</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/classic.css?v=514cf933" />
+    
+    <script src="_static/documentation_options.js?v=5eaf63f1"></script>
+    <script src="_static/doctools.js?v=888ff710"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="ats_coverage.infrastructure.module_path_resolver module" href="ats_coverage.infrastructure.module_path_resolver.html" />
+    <link rel="prev" title="ats_coverage.infrastructure.json_report_loader module" href="ats_coverage.infrastructure.json_report_loader.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="right" >
+          <a href="ats_coverage.infrastructure.module_path_resolver.html" title="ats_coverage.infrastructure.module_path_resolver module"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="ats_coverage.infrastructure.json_report_loader.html" title="ats_coverage.infrastructure.json_report_loader module"
+             accesskey="P">previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="index.html">ats_coverage https://github.com/vroncevic/ats_coverage/releases documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="modules.html" >ats_coverage</a> &#187;</li>
+          <li class="nav-item nav-item-2"><a href="ats_coverage.html" >ats_coverage package</a> &#187;</li>
+          <li class="nav-item nav-item-3"><a href="ats_coverage.infrastructure.html" accesskey="U">ats_coverage.infrastructure package</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">ats_coverage.infrastructure.markdown_structure_updater module</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="module-ats_coverage.infrastructure.markdown_structure_updater">
+<span id="ats-coverage-infrastructure-markdown-structure-updater-module"></span><h1>ats_coverage.infrastructure.markdown_structure_updater module<a class="headerlink" href="#module-ats_coverage.infrastructure.markdown_structure_updater" title="Link to this heading">¶</a></h1>
+<dl class="simple">
+<dt>Module</dt><dd><p>markdown_structure_updater.py</p>
+</dd>
+<dt>Copyright</dt><dd><p>Copyright (C) 2024 - 2027 Vladimir Roncevic &lt;<a class="reference external" href="mailto:elektron&#46;ronca&#37;&#52;&#48;gmail&#46;com">elektron<span>&#46;</span>ronca<span>&#64;</span>gmail<span>&#46;</span>com</a>&gt;
+ats_coverage is free software: you can redistribute it and/or modify it
+under the terms of the GNU General Public License as published by the
+Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+ats_coverage is distributed in the hope that it will be useful, but
+WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+See the GNU General Public License for more details.
+You should have received a copy of the GNU General Public License along
+with this program. If not, see &lt;<a class="reference external" href="http://www.gnu.org/licenses/">http://www.gnu.org/licenses/</a>&gt;.</p>
+</dd>
+<dt>Info</dt><dd><p>Defines MarkdownStructureUpdater implementing IStructureDocUpdater structurally.</p>
+</dd>
+</dl>
+<dl class="py class">
+<dt class="sig sig-object py" id="ats_coverage.infrastructure.markdown_structure_updater.MarkdownStructureUpdater">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">ats_coverage.infrastructure.markdown_structure_updater.</span></span><span class="sig-name descname"><span class="pre">MarkdownStructureUpdater</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">validator</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="ats_coverage.core.service.ipath_validator.html#ats_coverage.core.service.ipath_validator.IPathValidator" title="ats_coverage.core.service.ipath_validator.IPathValidator"><span class="pre">IPathValidator</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ats_coverage/infrastructure/markdown_structure_updater.html#MarkdownStructureUpdater"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_coverage.infrastructure.markdown_structure_updater.MarkdownStructureUpdater" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Defines class MarkdownStructureUpdater implementing IStructureDocUpdater structurally.
+Updates the collapsible Markdown tree structure block in README.md.</p>
+<p>It defines:</p>
+<blockquote>
+<div><dl class="field-list">
+<dt class="field-odd">attributes<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="line-block">
+<div class="line">ENCODING - File encoding for reading and writing Markdown files.</div>
+<div class="line">STRUCTURE_SECTIONS - Supported structure heading titles.</div>
+<div class="line">CODE_FENCE_OPEN - Opening fenced code block line.</div>
+<div class="line">CODE_FENCE_CLOSE - Closing fenced code block line.</div>
+<div class="line">_validator - Path validator port.</div>
+</div>
+</dd>
+<dt class="field-even">methods<span class="colon">:</span></dt>
+<dd class="field-even"><div class="line-block">
+<div class="line">__init__ - Initializes MarkdownStructureUpdater with path validator.</div>
+<div class="line">format_block - Formats TreeSnapshot into Markdown fenced code lines.</div>
+<div class="line">update_structure - Replaces the structure block inside target_path.</div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ats_coverage.infrastructure.markdown_structure_updater.MarkdownStructureUpdater.CODE_FENCE_CLOSE">
+<span class="sig-name descname"><span class="pre">CODE_FENCE_CLOSE</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'```\n'</span></em><a class="headerlink" href="#ats_coverage.infrastructure.markdown_structure_updater.MarkdownStructureUpdater.CODE_FENCE_CLOSE" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ats_coverage.infrastructure.markdown_structure_updater.MarkdownStructureUpdater.CODE_FENCE_OPEN">
+<span class="sig-name descname"><span class="pre">CODE_FENCE_OPEN</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'```bash\n'</span></em><a class="headerlink" href="#ats_coverage.infrastructure.markdown_structure_updater.MarkdownStructureUpdater.CODE_FENCE_OPEN" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ats_coverage.infrastructure.markdown_structure_updater.MarkdownStructureUpdater.ENCODING">
+<span class="sig-name descname"><span class="pre">ENCODING</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'utf-8'</span></em><a class="headerlink" href="#ats_coverage.infrastructure.markdown_structure_updater.MarkdownStructureUpdater.ENCODING" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ats_coverage.infrastructure.markdown_structure_updater.MarkdownStructureUpdater.STRUCTURE_SECTIONS">
+<span class="sig-name descname"><span class="pre">STRUCTURE_SECTIONS</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(DocMarker.TOOL_STRUCTURE,</span> <span class="pre">DocMarker.FRAMEWORK_STRUCTURE)</span></em><a class="headerlink" href="#ats_coverage.infrastructure.markdown_structure_updater.MarkdownStructureUpdater.STRUCTURE_SECTIONS" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ats_coverage.infrastructure.markdown_structure_updater.MarkdownStructureUpdater.format_block">
+<span class="sig-name descname"><span class="pre">format_block</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">snapshot</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="ats_coverage.core.model.tree_snapshot.html#ats_coverage.core.model.tree_snapshot.TreeSnapshot" title="ats_coverage.core.model.tree_snapshot.TreeSnapshot"><span class="pre">TreeSnapshot</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/ats_coverage/infrastructure/markdown_structure_updater.html#MarkdownStructureUpdater.format_block"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_coverage.infrastructure.markdown_structure_updater.MarkdownStructureUpdater.format_block" title="Link to this definition">¶</a></dt>
+<dd><p>Formats a TreeSnapshot as a Markdown fenced code block.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>snapshot</strong> – Immutable TreeSnapshot to render.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>List of formatted Markdown lines.</p>
+</dd>
+<dt class="field-odd">Exceptions<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ats_coverage.infrastructure.markdown_structure_updater.MarkdownStructureUpdater.update_structure">
+<span class="sig-name descname"><span class="pre">update_structure</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">snapshot</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="ats_coverage.core.model.tree_snapshot.html#ats_coverage.core.model.tree_snapshot.TreeSnapshot" title="ats_coverage.core.model.tree_snapshot.TreeSnapshot"><span class="pre">TreeSnapshot</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/ats_coverage/infrastructure/markdown_structure_updater.html#MarkdownStructureUpdater.update_structure"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_coverage.infrastructure.markdown_structure_updater.MarkdownStructureUpdater.update_structure" title="Link to this definition">¶</a></dt>
+<dd><p>Replaces the structure tree block inside a Markdown file.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>snapshot</strong> – Immutable TreeSnapshot to render.</p></li>
+<li><p><strong>target_path</strong> – Path to the target Markdown file.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Exceptions<span class="colon">:</span></dt>
+<dd class="field-even"><div class="line-block">
+<div class="line">TypeError: If target_path is not a str.</div>
+<div class="line">ValueError: If target_path is empty or does not exist.</div>
+</div>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+  <div>
+    <h3><a href="index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">ats_coverage.infrastructure.markdown_structure_updater module</a><ul>
+<li><a class="reference internal" href="#ats_coverage.infrastructure.markdown_structure_updater.MarkdownStructureUpdater"><code class="docutils literal notranslate"><span class="pre">MarkdownStructureUpdater</span></code></a><ul>
+<li><a class="reference internal" href="#ats_coverage.infrastructure.markdown_structure_updater.MarkdownStructureUpdater.CODE_FENCE_CLOSE"><code class="docutils literal notranslate"><span class="pre">MarkdownStructureUpdater.CODE_FENCE_CLOSE</span></code></a></li>
+<li><a class="reference internal" href="#ats_coverage.infrastructure.markdown_structure_updater.MarkdownStructureUpdater.CODE_FENCE_OPEN"><code class="docutils literal notranslate"><span class="pre">MarkdownStructureUpdater.CODE_FENCE_OPEN</span></code></a></li>
+<li><a class="reference internal" href="#ats_coverage.infrastructure.markdown_structure_updater.MarkdownStructureUpdater.ENCODING"><code class="docutils literal notranslate"><span class="pre">MarkdownStructureUpdater.ENCODING</span></code></a></li>
+<li><a class="reference internal" href="#ats_coverage.infrastructure.markdown_structure_updater.MarkdownStructureUpdater.STRUCTURE_SECTIONS"><code class="docutils literal notranslate"><span class="pre">MarkdownStructureUpdater.STRUCTURE_SECTIONS</span></code></a></li>
+<li><a class="reference internal" href="#ats_coverage.infrastructure.markdown_structure_updater.MarkdownStructureUpdater.format_block"><code class="docutils literal notranslate"><span class="pre">MarkdownStructureUpdater.format_block()</span></code></a></li>
+<li><a class="reference internal" href="#ats_coverage.infrastructure.markdown_structure_updater.MarkdownStructureUpdater.update_structure"><code class="docutils literal notranslate"><span class="pre">MarkdownStructureUpdater.update_structure()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="ats_coverage.infrastructure.json_report_loader.html"
+                          title="previous chapter">ats_coverage.infrastructure.json_report_loader module</a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="ats_coverage.infrastructure.module_path_resolver.html"
+                          title="next chapter">ats_coverage.infrastructure.module_path_resolver module</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="_sources/ats_coverage.infrastructure.markdown_structure_updater.rst.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="right" >
+          <a href="ats_coverage.infrastructure.module_path_resolver.html" title="ats_coverage.infrastructure.module_path_resolver module"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="ats_coverage.infrastructure.json_report_loader.html" title="ats_coverage.infrastructure.json_report_loader module"
+             >previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="index.html">ats_coverage https://github.com/vroncevic/ats_coverage/releases documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="modules.html" >ats_coverage</a> &#187;</li>
+          <li class="nav-item nav-item-2"><a href="ats_coverage.html" >ats_coverage package</a> &#187;</li>
+          <li class="nav-item nav-item-3"><a href="ats_coverage.infrastructure.html" >ats_coverage.infrastructure package</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">ats_coverage.infrastructure.markdown_structure_updater module</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; Copyright 2027, Vladimir Roncevic &lt;elektron.ronca@gmail.com&gt;.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+    </div>
+  </body>
+</html>
